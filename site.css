@@ -1,0 +1,24 @@
+/* Stüdyonun ana sayfası (berantestudio.github.io). Uygulama sayfaları public/css/belge.css kullanır. */
+@font-face { font-family: 'Lilita One'; font-display: swap; src: url('fontlar/lilita-one.woff2') format('woff2'); }
+@font-face { font-family: 'Lilita One'; font-display: swap; src: url('fontlar/baslik-turkce-ek.woff2') format('woff2'); unicode-range: U+011E-011F, U+0130, U+015E-015F; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: #ffd43b; color: #151a3b; font: 18px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+main { display: flex; flex-direction: column; min-height: 100vh; max-width: 860px; margin: 0 auto; padding: 9vh 24px 32px; }
+h1 { margin: 0; font: 400 clamp(50px, 13.4vw, 128px)/0.95 'Lilita One', sans-serif; letter-spacing: -0.01em; }
+h1 span { color: #fff; -webkit-text-stroke: 0.13em #151a3b; paint-order: stroke fill; }
+header p { margin: 18px 0 0; font-size: 21px; font-weight: 600; }
+.uygulama { display: flex; align-items: center; gap: 30px; margin: 9vh 0; padding: 30px; background: #fff; border: 4px solid #151a3b; border-radius: 28px; box-shadow: 0 8px 0 #151a3b; }
+.uygulama img { flex: none; border-radius: 30px; }
+.uygulama small { font-size: 15px; font-weight: 700; color: #59607f; }
+h2 { margin: 0 0 4px; font: 400 38px/1.1 'Lilita One', sans-serif; }
+.uygulama p { margin: 0 0 18px; max-width: 34em; }
+nav { display: flex; flex-wrap: wrap; gap: 10px; }
+.dugme { padding: 9px 20px; border: 3px solid #151a3b; border-radius: 14px; color: #151a3b; font-weight: 700; text-decoration: none; }
+.dugme:hover, .dugme:focus-visible { background: #151a3b; color: #fff; }
+footer { margin-top: auto; font-weight: 600; }
+footer p { margin: 0; }
+footer a { color: inherit; }
+@media (max-width: 560px) {
+  .uygulama { flex-direction: column; align-items: flex-start; gap: 18px; padding: 24px; }
+  .uygulama img { width: 96px; height: 96px; border-radius: 22px; }
+}
