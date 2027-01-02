@@ -35,6 +35,12 @@
     fr: ['{0} vous défie !', 'Votre ami', '{0} bonnes réponses en 90 secondes. Les mêmes questions vous attendent.', 'Ouvrir dans le jeu', 'Vous n’avez pas le jeu ? Téléchargez-le, puis touchez de nouveau ce lien.', 'Télécharger', 'Turn & Shout arrive bientôt sur l’App Store.', 'Ce lien est incomplet', 'Demandez à votre ami de le renvoyer.'],
     es: ['¡{0} te ha retado!', 'Tu amigo', '{0} aciertos en 90 segundos. Te esperan las mismas preguntas.', 'Abrir en el juego', '¿No tienes el juego? Descárgalo y vuelve a tocar este enlace.', 'Descargar', 'Turn & Shout llegará pronto a la App Store.', 'Este enlace está incompleto', 'Pide a tu amigo que lo envíe otra vez.']
   };
+  var ODA = {
+    tr: ['Arkadaşın seni düelloya çağırdı!', 'Herkes kendi telefonunda oynar. Davet kodu: {0}'],
+    en: ['Your friend invited you to a duel!', 'You each play on your own phone. Invite code: {0}'],
+    fr: ['Votre ami vous invite à un duel !', 'Chacun joue sur son téléphone. Code d’invitation : {0}'],
+    es: ['¡Te han invitado a un duelo!', 'Cada uno juega en su móvil. Código de invitación: {0}']
+  };
   var dil = (navigator.language || 'en').slice(0, 2).toLowerCase();
   if (!YAZI[dil]) dil = 'en';
   var s = YAZI[dil];
@@ -42,13 +48,18 @@
   document.documentElement.lang = dil;
   function goster() {
     var paket = location.hash.slice(1);
+    var oda = (/^oda-([A-Z0-9]{6})$/i.exec(paket) || [])[1]; // Çevrimiçi düello daveti
     var d = null;
     try {
       if (/^[\w-]{10,4000}$/.test(paket)) d = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(paket.replace(/-/g, '+').replace(/_/g, '/')), function (c) { return c.charCodeAt(0); })));
     } catch (e) {}
-    var tamam = Boolean(d && d.v === 1 && d.n >= 0);
-    yaz('baslik', tamam ? s[0].replace('{0}', function () { return String(d.a || '').slice(0, 14) || s[1]; }) : s[7]);
-    yaz('not', tamam ? s[2].replace('{0}', String(Number(d.n))) : s[8]);
+    var tamam = Boolean(oda || (d && d.v === 1 && d.n >= 0));
+    yaz('baslik', d && tamam ? s[0].replace('{0}', function () { return String(d.a || '').slice(0, 14) || s[1]; }) : s[7]);
+    yaz('not', d && tamam ? s[2].replace('{0}', String(Number(d.n))) : s[8]);
+    if (oda) {
+      yaz('baslik', ODA[dil][0]);
+      yaz('not', ODA[dil][1].replace('{0}', oda.toUpperCase()));
+    }
     yaz('ac', s[3]);
     document.getElementById('ac').hidden = !tamam;
     document.getElementById('ac').href = 'sirasende-oyun://meydan/' + (tamam ? paket : '');
