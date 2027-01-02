@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Sıra Sende: meydan okuma</title>
+  <meta property="og:title" content="Sıra Sende / Turn &amp; Shout" />
+  <meta property="og:image" content="https://berantestudio.github.io/sira-sende/simge.png" />
+  <link rel="icon" href="../simge.png" />
+  <link rel="stylesheet" href="../../site.css" />
+  <style>
+    .meydan { display: grid; justify-items: center; align-content: center; gap: 18px; max-width: 440px; margin: 0 auto; padding: 48px 20px; text-align: center; }
+    .meydan img { border-radius: 30px; }
+    .meydan h1, .meydan p { margin: 0; overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+<!-- Meydan okuma bağlantısının açtığı sayfa (rehber/gizlilik.md, docs/cevrimici-oyun.md). Ad, sorular ve sonuç adresin # işaretinden
+     sonrasındadır: tarayıcı orayı sunucuya göndermez. Biçimi public/js/meydan.js yazar. -->
+<main class="meydan">
+  <img src="../simge.png" alt="" width="132" height="132" />
+  <h1 id="baslik"></h1>
+  <p id="not"></p>
+  <a id="ac" class="dugme" href="#"></a>
+  <p id="indir"></p>
+</main>
+<script>
+(function () {
+  var MAGAZA = ''; // Uygulama yayımlanınca App Store adresi
+  var YAZI = {
+    tr: ['{0} sana meydan okudu!', 'Arkadaşın', '90 saniyede {0} doğru yaptı. Aynı sorular seni bekliyor.', 'Oyunda aç', 'Oyun sende yoksa önce indir, sonra bu bağlantıya yeniden dokun.', 'İndir', 'Sıra Sende çok yakında App Store’da.', 'Bu bağlantı eksik', 'Arkadaşından bağlantıyı yeniden yollamasını iste.'],
+    en: ['{0} challenged you!', 'Your friend', 'They got {0} correct in 90 seconds. The same questions are waiting for you.', 'Open in the game', 'Don’t have the game? Download it first, then tap this link again.', 'Download', 'Turn & Shout is coming soon to the App Store.', 'This link is incomplete', 'Ask your friend to send it again.'],
+    fr: ['{0} vous défie !', 'Votre ami', '{0} bonnes réponses en 90 secondes. Les mêmes questions vous attendent.', 'Ouvrir dans le jeu', 'Vous n’avez pas le jeu ? Téléchargez-le, puis touchez de nouveau ce lien.', 'Télécharger', 'Turn & Shout arrive bientôt sur l’App Store.', 'Ce lien est incomplet', 'Demandez à votre ami de le renvoyer.'],
+    es: ['¡{0} te ha retado!', 'Tu amigo', '{0} aciertos en 90 segundos. Te esperan las mismas preguntas.', 'Abrir en el juego', '¿No tienes el juego? Descárgalo y vuelve a tocar este enlace.', 'Descargar', 'Turn & Shout llegará pronto a la App Store.', 'Este enlace está incompleto', 'Pide a tu amigo que lo envíe otra vez.']
+  };
+  var dil = (navigator.language || 'en').slice(0, 2).toLowerCase();
+  if (!YAZI[dil]) dil = 'en';
+  var s = YAZI[dil];
+  var yaz = function (id, metin) { document.getElementById(id).textContent = metin; };
+  document.documentElement.lang = dil;
+  function goster() {
+    var paket = location.hash.slice(1);
+    var d = null;
+    try {
+      if (/^[\w-]{10,4000}$/.test(paket)) d = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(paket.replace(/-/g, '+').replace(/_/g, '/')), function (c) { return c.charCodeAt(0); })));
+    } catch (e) {}
+    var tamam = Boolean(d && d.v === 1 && d.n >= 0);
+    yaz('baslik', tamam ? s[0].replace('{0}', function () { return String(d.a || '').slice(0, 14) || s[1]; }) : s[7]);
+    yaz('not', tamam ? s[2].replace('{0}', String(Number(d.n))) : s[8]);
+    yaz('ac', s[3]);
+    document.getElementById('ac').hidden = !tamam;
+    document.getElementById('ac').href = 'sirasende-oyun://meydan/' + (tamam ? paket : '');
+    yaz('indir', s[MAGAZA ? 4 : 6]);
+    if (MAGAZA) {
+      var a = document.createElement('a');
+      a.href = MAGAZA;
+      a.textContent = s[5];
+      document.getElementById('indir').append(' ', a);
+    }
+  }
+  addEventListener('hashchange', goster);
+  goster();
+})();
+</script>
+</body>
+</html>
